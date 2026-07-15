@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canadian Physician Clinic Tech Stack Market Map</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #071827;
+      --muted: #5f6870;
+      --faint: #8b9298;
+      --line: #d9d5cb;
+      --hairline: #e9e5dc;
+      --paper: #fbfaf7;
+      --navy: #0d2745;
+      --gold: #9b7131;
+      --olive: #5f6d4b;
+      --plum: #70485b;
+      --teal: #2f6f70;
+      --clay: #8a5a44;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .page {
+      max-width: 1840px;
+      margin: 0 auto;
+      padding: 20px 26px 24px;
+    }
+    .masthead { padding-bottom: 12px; }
+    h1 {
+      margin: 0;
+      max-width: 980px;
+      color: #051a30;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+    .map {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      align-items: start;
+    }
+    .map-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .bucket {
+      background: #fff;
+      border: 1px solid #23364f;
+      border-radius: 0;
+      overflow: hidden;
+      break-inside: avoid;
+      box-shadow: none;
+    }
+    .bucket-wide { grid-column: auto; }
+    .bucket header {
+      min-height: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent, var(--navy));
+      padding: 7px 10px 6px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+    }
+    h2 {
+      margin: 0;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    header span {
+      color: #d7dee6;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    header span::after { content: " vendors"; }
+    .subgroup {
+      padding: 7px 8px 8px;
+      border-bottom: 1px solid var(--hairline);
+      background: linear-gradient(180deg, var(--soft, #fff), #fff 36px);
+    }
+    .subgroup:last-child { border-bottom: 0; }
+    .subgroup-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+      color: #0f314f;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    .subgroup-title strong {
+      color: var(--faint);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .subgroup-title strong::after { content: " vendors"; }
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 4px;
+      padding: 0;
+    }
+    .logo-tile {
+      display: grid;
+      grid-template-columns: 29px minmax(0, 1fr);
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      min-width: 0;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid #ddd8ce;
+      border-radius: 0;
+      padding: 4px 5px;
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .logo-tile:hover {
+      border-color: #9f865a;
+      background: #fffdf8;
+    }
+    .logo-box {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      width: 27px;
+      height: 25px;
+    }
+    .logo-box img {
+      max-width: 25px;
+      max-height: 21px;
+      object-fit: contain;
+      display: block;
+    }
+    .initials {
+      display: none;
+      place-items: center;
+      width: 25px;
+      height: 23px;
+      border-radius: 0;
+      background: #f5f2eb;
+      color: #173552;
+      border: 1px solid #d7d1c5;
+      font-weight: 800;
+      font-size: 9px;
+    }
+    .company-name {
+      min-width: 0;
+      color: #1d2c38;
+      font-size: 8.3px;
+      font-weight: 750;
+      line-height: 1.12;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 1180px) {
+      .map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .page { padding: 20px 14px 28px; }
+      .map { grid-template-columns: 1fr; }
+      .logo-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+      h1 { font-size: 27px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 16px; }
+      .map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .map-column { gap: 8px; }
+      .logo-grid { gap: 5px; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); }
+      .logo-tile { min-height: 35px; padding: 4px 5px; }
+      .company-name { font-size: 7.8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="masthead">
+      <h1>Canadian Physician Brick-and-Mortar Clinic Tech Stack Market Map</h1>
+    </div>
+
+    <div class="map" id="map"></div>
+  </main>
+
+  <script>
+    const buckets = [
+      {
+        title: "Core EMR & Practice Management",
+        count: 21,
+        wide: true,
+        accent: "#0d2745",
+        soft: "#eef3f8",
+        subgroups: [
+          {
+            title: "Broad-Market EMR / PM Platforms",
+            vendors: [
+              ["Accuro", "https://accuroemr.com/", "accuroemr.com"],
+              ["TELUS CHR", "https://www.telus.com/en/health/health-professionals/clinics/collaborative-health-record", "telus.com"],
+              ["TELUS Med Access", "https://www.telus.com/en/health/health-professionals/clinics/med-access", "telus.com"],
+              ["TELUS PS Suite", "https://www.telus.com/en/health/health-professionals/clinics/ps-suite", "telus.com"],
+              ["OSCAR / OSCAR Pro", "https://oscarpro.ca/", "oscarpro.ca"],
+              ["MYLE", "https://www.medfarsolutions.com/en/myle/", "medfarsolutions.com"],
+              ["Juno", "https://www.junoemr.com/", "junoemr.com"]
+            ]
+          },
+          {
+            title: "Provincial / Region-Forward EMR / PM Platforms",
+            vendors: [
+              ["Healthquest", "https://www.healthquest.ca/", "healthquest.ca"],
+              ["GlobeMed", "https://alpha-it.com/", "alpha-it.com"],
+              ["YMS", "https://ymsmd.com/", "ymsmd.com"],
+              ["Medesync", "https://www.medesync.com/", "medesync.com"],
+              ["Omnimed", "https://www.omnimed.com/", "omnimed.com"],
+              ["Plexia", "https://www.plexia.ca/", "plexia.ca"],
+              ["ABELMed", "https://www.abelmed.com/", "abelmed.com"]
+            ]
+          },
+          {
+            title: "Emerging / Speciality Clinic EMRs",
+            vendors: [
+              ["Ava", "https://www.avaindustries.ca/", "avaindustries.ca"],
+              ["Avaros", "https://www.avaros.ca/", "avaros.ca"],
+              ["Arya", "https://www.aryaehr.com/", "aryaehr.com"],
+              ["PocketMD", "https://www.pocketmd.ca/", "pocketmd.ca"],
+              ["Aeon", "https://www.aeon.health/", "aeon.health"],
+              ["Cerebrum / AwareMD", "https://awaremd.com/", "awaremd.com"],
+              ["Profile / Intrahealth", "https://www.intrahealth.com/", "intrahealth.com"]
+            ]
+          }
+        ]
+      },
+      {
+        title: "Patient Front Door & Engagement",
+        count: 13,
+        wide: true,
+        accent: "#295c64",
+        soft: "#eef7f6",
+        subgroups: [
+          {
+            title: "Access, Discovery & Booking",
+            vendors: [
+              ["Cortico", "https://cortico.health/", "cortico.health"],
+              ["Empower Health / iamsick.ca", "https://empower.ca/", "empower.ca"],
+              ["Medimap", "https://medimap.ca/", "medimap.ca"],
+              ["Veribook", "https://medical.veribook.com/", "veribook.com"]
+            ]
+          },
+          {
+            title: "Queue, Waitlist & Visit Access",
+            vendors: [
+              ["WaitWell", "https://waitwellsoftware.com/solutions/healthcare/", "waitwellsoftware.com"],
+              ["Cliniconex", "https://cliniconex.com/solutions/medical/", "cliniconex.com"]
+            ]
+          },
+          {
+            title: "Portal, Messaging, Reminders & Recalls",
+            vendors: [
+              ["Pomelo / Health Myself", "https://www.telus.com/en/health/health-professionals/clinics/emr-add-ons/pomelo", "pomelohealth.ca"],
+              ["Healthkind", "https://healthkind.ai/", "healthkind.ai"],
+              ["TxtSquad", "https://txtsquad.com/", "txtsquad.com"],
+              ["Waive", "https://waivemedical.com/", "waivemedical.com"]
+            ]
+          },
+          {
+            title: "Virtual Access / Hybrid Care",
+            vendors: [
+              ["Medeo", "https://medeohealth.com/", "medeohealth.com"],
+              ["Lumeca", "https://www.lumeca.com/", "lumeca.com"],
+              ["Zoom for Healthcare", "https://www.zoom.com/en/industry/healthcare/", "zoom.com"]
+            ]
+          }
+        ]
+      },
+      {
+        title: "Clinical Documentation & AI Scribes",
+        count: 15,
+        wide: true,
+        accent: "#315f92",
+        soft: "#edf4fb",
+        subgroups: [
+          {
+            title: "Ambient AI Scribes",
+            vendors: [
+              ["AutoScribe / Mutuo", "https://www.mutuohealth.com/", "mutuohealth.com"],
+              ["Autochart.ai", "https://www.autochart.ai/", "autochart.ai"],
+              ["Heidi Health", "https://www.heidihealth.com/en-ca", "heidihealth.com"],
+              ["MDVoice", "https://mdvoice.ai/", "mdvoice.ai"],
+              ["ROSC.ai", "https://rosc.ai/", "rosc.ai"],
+              ["Scribeberry", "https://scribeberry.com/", "scribeberry.com"],
+              ["SinaAI", "https://sinaai.ca/", "sinaai.ca"],
+              ["Tali.ai", "https://tali.ai/", "tali.ai"],
+              ["Pippen.ai", "https://pippen.ai/", "pippen.ai"]
+            ]
+          },
+          {
+            title: "Specialist & Referral Documentation",
+            vendors: [
+              ["CleverConsult", "https://www.cleverconsult.ai/", "cleverconsult.ai"],
+              ["FirstHx", "https://firsthx.com/", "firsthx.com"]
+            ]
+          },
+          {
+            title: "Clinic Workflow Documentation Suites",
+            vendors: [
+              ["Empathia AI", "https://www.empathia.ai/", "empathia.ai"],
+              ["Mikata", "https://mikatahealth.com/", "mikatahealth.com"],
+              ["CareWay", "https://careway.ai/", "careway.ai"],
+              ["OneChart", "https://onechart.ai/", "onechart.ai"]
+            ]
+          }
+        ]
+      },
+      {
+        title: "Clinical Network, Ordering & Data Workflows",
+        count: 20,
+        wide: true,
+        accent: "#4e5f74",
+        soft: "#eef2f7",
+        subgroups: [
+          {
+            title: "Medication, Prescribing & Drug Workflows",
+            vendors: [
+              ["Vigilance Santé / RxVigilance", "https://www.vigilance.ca/", "vigilance.ca"],
+              ["Fullscript", "https://fullscript.com/", "fullscript.com"],
+              ["OkRx", "https://www.okrx.ca/", "okrx.ca"]
+            ]
+          },
+          {
+            title: "Referrals, eConsult & Specialist Access",
+            vendors: [
+              ["Alethea", "https://www.aletheamedical.com/", "aletheamedical.com"],
+              ["Amplify Care", "https://www.amplifycare.com/", "amplifycare.com"],
+              ["OceanMD", "https://www.oceanmd.com/", "oceanmd.com"],
+              ["Relency AI", "https://relency.ai/", "relency.ai"],
+              ["Novari eRequest", "https://www.novarihealth.com/solutions/erequest/", "novarihealth.com"],
+              ["Virtual Hallway", "https://virtualhallway.ca/", "virtualhallway.ca"]
+            ]
+          },
+          {
+            title: "Records Exchange, eFax & Document Routing",
+            vendors: [
+              ["Brightsquid", "https://brightsquid.com/", "brightsquid.com"],
+              ["Medchart", "https://www.medchart.ca/", "medchart.ca"],
+              ["Thrive Health", "https://www.thrive.health/", "thrive.health"],
+              ["SRFax", "https://www.srfax.com/", "srfax.com"],
+              ["eFax", "https://www.efax.com/", "efax.com"]
+            ]
+          },
+          {
+            title: "Specialty Imaging / Diagnostic Networks",
+            vendors: [
+              ["DermEngine / MetaOptima", "https://www.dermengine.com/", "dermengine.com"],
+              ["PocketHealth", "https://www.pockethealth.com/", "pockethealth.com"]
+            ]
+          },
+          {
+            title: "Clinical Intelligence / Decision Support",
+            vendors: [
+              ["Ensho Health", "https://www.enshohealth.com/", "enshohealth.com"],
+              ["Khure Health", "https://khurehealth.ca/", "khurehealth.ca"],
+              ["MedCurrent", "https://www.medcurrent.com/", "medcurrent.com"],
+              ["Verto Health", "https://verto.health/", "verto.health"]
+            ]
+          }
+        ]
+      },
+      {
+        title: "Billing, Claims & Revenue Cycle",
+        count: 6,
+        wide: false,
+        accent: "#876b23",
+        soft: "#fbf6e4",
+        subgroups: [
+          {
+            title: "Provincial Claims, RCM & Patient Pay",
+            vendors: [
+              ["ClinicAid", "https://clinicaid.ca/", "clinicaid.ca"],
+              ["CabMD", "https://cab.md/", "cab.md"],
+              ["DoctorCare", "https://doctorcare.ca/", "doctorcare.ca"],
+              ["Dr. Bill / MDBilling.ca", "https://www.dr-bill.ca/", "dr-bill.ca"],
+              ["PatientSERV", "https://patientserv.ca/", "patientserv.ca"],
+              ["Docnote", "https://www.docnote.com/", "docnote.com"]
+            ]
+          }
+        ]
+      },
+      {
+        title: "Clinic Operations & Workforce",
+        count: 8,
+        wide: false,
+        accent: "#6c3f43",
+        soft: "#f8eeef",
+        subgroups: [
+          {
+            title: "Virtual Admin & Workforce Support",
+            vendors: [
+              ["ClinicLine", "https://www.clinicline.ca/", "clinicline.ca"]
+            ]
+          },
+          {
+            title: "AI Front Desk, Phone & Reception",
+            vendors: [
+              ["Blair AI", "https://www.helloblair.com/", "helloblair.com"],
+              ["Strello", "https://strello.health/", "strello.health"],
+              ["TalkToMedi / MEDI", "https://talktomedi.com/", "talktomedi.com"]
+            ]
+          },
+          {
+            title: "Admin Automation & Inbox Workflow",
+            vendors: [
+              ["Migranium", "https://www.migranium.com/", "migranium.com"],
+              ["Phelix AI", "https://www.phelix.ai/", "phelix.ai"]
+            ]
+          },
+          {
+            title: "Rooming, Handoffs & Clinic Flow",
+            vendors: [
+              ["DoctorFlow", "https://doctorflow.com/", "doctorflow.com"],
+              ["Chime", "https://chimeclinic.com/", "chimeclinic.com"]
+            ]
+          }
+        ]
+      }
+    ];
+
+    function initials(name) {
+      const cleaned = name.replace(/\/.*$/, "").replace(/[^A-Za-z0-9 ]/g, " ");
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function logoFor(domain) {
+      return `https://logo.clearbit.com/${domain}`;
+    }
+
+    function faviconFor(domain) {
+      return `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+    }
+
+    function vendorTile(vendor) {
+      const [name, url, domain] = vendor;
+      const tile = document.createElement("a");
+      tile.className = "logo-tile";
+      tile.href = url;
+      tile.target = "_blank";
+      tile.rel = "noreferrer";
+      tile.title = `${name} | primary workflow placement`;
+
+      const logoBox = document.createElement("div");
+      logoBox.className = "logo-box";
+
+      const img = document.createElement("img");
+      img.alt = `${name} logo`;
+      img.loading = "lazy";
+      img.src = logoFor(domain);
+      img.dataset.fallback = faviconFor(domain);
+      img.onerror = function () {
+        if (this.dataset.fallback) {
+          this.src = this.dataset.fallback;
+          this.dataset.fallback = "";
+        } else {
+          this.style.display = "none";
+          this.nextElementSibling.style.display = "grid";
+        }
+      };
+
+      const fallback = document.createElement("span");
+      fallback.className = "initials";
+      fallback.textContent = initials(name);
+
+      const label = document.createElement("div");
+      label.className = "company-name";
+      label.textContent = name;
+
+      logoBox.append(img, fallback);
+      tile.append(logoBox, label);
+      return tile;
+    }
+
+    function render() {
+      const map = document.getElementById("map");
+      const leftColumn = document.createElement("div");
+      const rightColumn = document.createElement("div");
+      leftColumn.className = "map-column";
+      rightColumn.className = "map-column";
+      map.append(leftColumn, rightColumn);
+
+      buckets.forEach((bucket, index) => {
+        const section = document.createElement("section");
+        section.className = `bucket${bucket.wide ? " bucket-wide" : ""}`;
+        section.style.setProperty("--accent", bucket.accent);
+        section.style.setProperty("--soft", bucket.soft);
+
+        const header = document.createElement("header");
+        const h2 = document.createElement("h2");
+        h2.textContent = bucket.title;
+        const count = document.createElement("span");
+        count.textContent = bucket.count;
+        header.append(h2, count);
+        section.append(header);
+
+        bucket.subgroups.forEach(subgroup => {
+          const group = document.createElement("div");
+          group.className = "subgroup";
+
+          const title = document.createElement("div");
+          title.className = "subgroup-title";
+          const name = document.createElement("span");
+          name.textContent = subgroup.title;
+          const number = document.createElement("strong");
+          number.textContent = subgroup.vendors.length;
+          title.append(name, number);
+
+          const grid = document.createElement("div");
+          grid.className = "logo-grid";
+          subgroup.vendors.forEach(vendor => grid.append(vendorTile(vendor)));
+
+          group.append(title, grid);
+          section.append(group);
+        });
+
+        const targetColumn = index % 2 === 0 ? leftColumn : rightColumn;
+        targetColumn.append(section);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
